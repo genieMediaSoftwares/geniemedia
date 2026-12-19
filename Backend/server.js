@@ -33,42 +33,7 @@ const { metaForRoute } = require("./config/routeMeta");
 const PORT = process.env.PORT || 5000;
 const app = express();
 
-// ================= CORS =================
-const allowedOrigins = [
-  "http://localhost:5173",
-  "http://127.0.0.1:5173",
-  "https://geniemedia.in",
-  "https://www.geniemedia.in",
-  "https://genie-media-studio.vercel.app",
-  // Next.js dev server (frontend-next).
-  "http://localhost:3000",
-  "http://127.0.0.1:3000",
-  // Additional origins (e.g. a Vercel preview URL), comma-separated:
-  //   CORS_EXTRA_ORIGINS=https://geniemedia-next.vercel.app
-  ...String(process.env.CORS_EXTRA_ORIGINS || "")
-    .split(",")
-    .map((o) => o.trim())
-    .filter(Boolean),
-];
 
-const corsOptions = {
-  origin: function (origin, callback) {
-    // Allow requests with no origin (mobile apps, curl, Postman, server-to-server)
-    if (!origin) return callback(null, true);
-
-    const cleanOrigin = origin.replace(/\/+$/, "");
-
-    const isAllowed = allowedOrigins.some((allowed) => {
-      const cleanAllowed = allowed.replace(/\/+$/, "");
-      return cleanOrigin === cleanAllowed || cleanOrigin.startsWith(cleanAllowed);
-    });
-
-    if (isAllowed) return callback(null, true);
-
-    console.log("❌ Blocked by CORS:", origin);
-    return callback(new Error("Not allowed by CORS"));
-  },
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Accept", "Authorization"],
   credentials: true,
 };
